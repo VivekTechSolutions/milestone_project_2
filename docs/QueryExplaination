@@ -1,0 +1,40 @@
+# Query Explanation – Orders & Products
+
+## Objective
+The goal of this module is to retrieve **order information along with related product details**
+in an efficient and scalable manner, while maintaining database normalization and query correctness.
+
+---
+
+## Entity Relationship Overview
+- An **Order** is associated with **one Product**
+- A **Product** can be associated with **multiple Orders**
+- Relationship type: **Many-to-One (Orders → Product)**
+
+This relationship is implemented using a foreign key:
+
+
+## Join Implementation Approach
+
+The application uses Spring Data JPA derived queries to navigate
+entity relationships instead of writing explicit JPQL joins.
+
+Example:
+List<Order> findByProductProductId(Long productId)
+
+Spring Data JPA internally translates this into a join between
+Orders and Products using the foreign key relationship.
+
+This approach:
+- Keeps repository code clean
+- Avoids manual JPQL
+- Ensures correctness through entity mapping
+
+
+ @Query("""
+        SELECT o
+        FROM Order o
+        JOIN o.product p
+        WHERE p.productId = :productId
+    """)
+   
